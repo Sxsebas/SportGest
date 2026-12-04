@@ -29,13 +29,13 @@ public class Instalacion {
         numeroInstalaciones++;            
     }
     
-    public Instalacion(Instalacion original){
-        this.nombre=original.nombre;            
-        this.tipo=original.tipo;    
-        this.precioPorHora=original.precioPorHora;                    
-        this.disponible=original.disponible;
-        numeroInstalaciones++;    
-    }
+    //public Instalacion(Instalacion original){
+    //    this.nombre=original.nombre;            
+    //    this.tipo=original.tipo;    
+    //    this.precioPorHora=original.precioPorHora;                    
+    //    this.disponible=original.disponible;
+    //    numeroInstalaciones++;    
+    //}
 
     public void mostrarInformacion(){
         System.out.println(
@@ -47,7 +47,7 @@ public class Instalacion {
     }
 
     public float calcularPrecio(int horas){
-        return horas*precioPorHora*(1+IVA);
+        return Math.round((horas*precioPorHora*(1+IVA))*100)/100f;
     }
 
     public void cambiardisponible(boolean disponible){
@@ -91,6 +91,6 @@ public class Instalacion {
 
 
     public enum TipoInstalacion{
-        padel, tenis, futbol
+        Pádel, Tenis, Fútbol
     }
 }

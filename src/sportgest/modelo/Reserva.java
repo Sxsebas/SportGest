@@ -4,8 +4,10 @@
  */
 package sportgest.modelo;
 
+import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -19,7 +21,10 @@ public class Reserva {
     private LocalTime horaInicio;
     private int duracion;
     
-    public Reserva(String codigo,String nombreCliente, Instalacion instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) {
+    public Reserva(String codigo,String nombreCliente, Instalacion instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) throws DateTimeException {
+        LocalDate ahora=LocalDate.now();
+        if (fecha.getYear()<ahora.getYear()||fecha.getDayOfYear()<ahora.getDayOfYear()){throw new DateTimeException("Fecha de reserva menor que la actual");}
+        
         this.nombreCliente = nombreCliente;
         this.instalacion = instalacion;
         this.fecha = fecha;
@@ -27,7 +32,34 @@ public class Reserva {
         this.duracion = duracion;
         this.codigo = codigo;
     }
+
+    public Reserva(String codigo,String nombreCliente, Instalacion instalacion, LocalDate fecha, int duracion){
+        this.nombreCliente = nombreCliente;
+        this.instalacion = instalacion;
+        this.fecha = fecha;
+        horaInicio = LocalTime.of(9, 0, 0);
+        this.duracion = duracion;
+        this.codigo = codigo;
+    }
     
+    public boolean buscarCliente(String texto){
+        return nombreCliente.contains(texto);
+    }
+
+    public String getNombreClienteMayusculas(){
+        return nombreCliente.toUpperCase();
+    }
+
+    public void generarDescripcion(){
+        StringBuilder mensaje=new StringBuilder("RESERVA ").append(codigo)
+        .append("\nCliente: ").append(nombreCliente)
+        .append("\nInstalación: ").append(instalacion.getNombre()).append(" (").append(instalacion.getTipo()).append(")")
+        .append("\nFecha: ").append(fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")))
+        .append("\nHorario: ").append(horaInicio.format(DateTimeFormatter.ofPattern("hh:mm"))).append(" - ").append(getHoraFin().format(DateTimeFormatter.ofPattern("HH:mm")))
+        .append("\nPrecio: ").append(calcularPrecio()).append(" €");
+        System.out.println(mensaje);
+    }
+
     public float calcularPrecio(){
         return instalacion.calcularPrecio(duracion);
     }

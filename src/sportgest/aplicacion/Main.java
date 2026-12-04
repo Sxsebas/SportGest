@@ -16,8 +16,8 @@ import sportgest.modelo.Reserva;
 public class Main {
 
     public static void main(String args[]) {
-        Instalacion prueba=new Instalacion("a", Instalacion.TipoInstalacion.futbol, 10, false);
-        Reserva a=new Reserva("abs", "aaa", prueba, LocalDate.now(), LocalTime.now(), 2);
-        System.out.println(a.getHoraFin());
+        Instalacion prueba=new Instalacion("a", Instalacion.TipoInstalacion.Pádel, 8.52f, false);
+        Reserva a=new Reserva("abs", "aaa", prueba, LocalDate.of(2026,12,5), LocalTime.now(), 2);
+        a.generarDescripcion();
     }
 }
